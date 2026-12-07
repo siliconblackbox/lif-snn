@@ -1,6 +1,6 @@
 # Équipement de laboratoire — Projet lif-snn
 
-Document vivant. Dernière mise à jour : 2026-12-07.
+Document vivant. Dernière mise à jour : 2026-12-07 (ajout des potentiomètres numériques).
 Rôle : inventaire des instruments, de leur connectivité et de leur usage prévu dans le projet (neurone LIF discret sur breadboard, réseaux SNN, implémentation FPGA en VHDL).
 Les adresses utilisées par les scripts sont dans `software/acquisition/instruments.yaml`.
 Source : inventaire du projet Conscience globale (2026-12-06), recentré sur lif-snn.
@@ -62,18 +62,35 @@ Notes :
 | Cyclone IV GX Transceiver Starter Kit | Intel Cyclone IV GX | Appoint |
 | Virtex-II Pro | Xilinx (legacy) | Non prévu |
 
-## 5. Plateformes numériques d'appoint
+## 5. Potentiomètres numériques (poids synaptiques)
+
+Usage : poids synaptiques programmables (phase 4 et suivantes, voir `docs/decisions/2026-12-07_plan_neurone_discret.md`), pilotés en SPI par le FPGA (Cmod A7) ou un microcontrôleur.
+
+| Circuit | Qté | Caractéristiques clés | Boîtier | Usage prévu |
+|---|---|---|---|---|
+| Microchip MCP42010 | 5 | Double 10 kΩ, 256 pas, SPI, chaînable par la broche SO ; alimentation unique 2,7–5,5 V, bornes limitées à 0–VDD ; courant de curseur ≈ 1 mA max | DIP-14 | Synapses excitatrices |
+| Analog Devices AD5262BRUZ20 | 2 | Double 20 kΩ, 256 pas, SPI ; alimentation double ±5 V possible | TSSOP-16 (adaptateur DIP) | Synapses inhibitrices ou bipolaires |
+| Analog Devices AD5262BRUZ50 | 2 | Double 50 kΩ, 256 pas, SPI ; alimentation double ±5 V possible | TSSOP-16 (adaptateur DIP) | Synapses inhibitrices ou bipolaires |
+
+Total : 18 poids programmables (10 × 10 kΩ, 4 × 20 kΩ, 4 × 50 kΩ).
+
+Notes :
+- Montage prévu des MCP42010 : en diviseur de tension, spike sur la borne A, B à la masse, curseur puis résistance fixe vers le nœud sommateur. Le poids est alors linéaire en code (D/256), et le courant de curseur reste sous la limite.
+- Les MCP42010 n'acceptent que des tensions entre 0 et VDD : pas de signal négatif sur leurs bornes. Pour l'inhibition, passer par un étage inverseur ou utiliser les AD5262 sous ±5 V.
+- Vérifier le brochage et les limites dans les fiches techniques (`docs/references/datasheets/`) avant le montage.
+
+## 6. Plateformes numériques d'appoint
 
 - Raspberry Pi 3B (×2), Arduino UNO Q (×2), W5500-EVB-Pico / Pico2, ESP32 (2 × Freenove, 2 × Arduino Nano ESP32), Arduino Portenta H7 : orchestration de banc, génération de trains d'impulsions, neurone LIF logiciel de référence en temps réel.
 - Carte Waveshare High-Precision AD/DA (ADS1256 24 bits + DAC8532) pour Raspberry Pi : stimulus analogique programmable (courant d'entrée) et mesure lente — appoint.
 
-## 6. Pile logicielle de contrôle des instruments
+## 7. Pile logicielle de contrôle des instruments
 
 - `pyvisa` + `pyvisa-py` (pas besoin de NI-VISA pour le LAN) — ressources `TCPIP::<ip>::INSTR` ou socket brut `TCPIP::<ip>::5025::SOCKET`
 - `nidaqmx` pour les DAQ NI ; SDK WaveForms (`dwf`) pour l'AD2 ; `Phidget22`
 - Scripts : `software/acquisition/` — `instruments.yaml` ; à reprendre ou adapter de Conscience globale : `instruments.py`, `idn_check.py` ; à écrire : balayage f-I, mesure de τ.
 
-## 7. À compléter
+## 8. À compléter
 
 - [ ] Composants et outillage pour le neurone discret (ampli-op, comparateurs, 555, transistors, R/C de précision)
 - [ ] Versions de Vivado / Quartus installées et VM `fpga-lab`
