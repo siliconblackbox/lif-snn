@@ -32,11 +32,15 @@ avant la séance de banc. Les décisions sont consignées en ADR datés dans `do
 | Phase | Description | État |
 |---|---|---|
 | 0 | Fondations : dépôt, gabarits, inventaire du banc, import des résultats FPGA existants (F0.1) | En cours |
-| 1 | LIF-01 sur breadboard, un étage à la fois : L1.1 intégrateur à fuite, L1.2 comparateur de seuil, L1.3 remise à zéro et période réfractaire, L1.4 courbe f-I et comparaison au modèle | À venir |
-| 2 | Simulations : SPICE du circuit, modèle numérique, écarts au banc | À venir |
-| 3 | Deux neurones couplés (synapse discrète), puis petit réseau | À venir |
-| 4 | FPGA (VHDL, Vivado) : reprise des travaux existants, comparaison au neurone analogique | À venir |
-| 5 | Matériel pédagogique : labos et démos tirés des phases 1 à 4 | À venir |
+| 1 | Modèle de référence : J1.1 simulation Python (mêmes R, C, seuil et période réfractaire que le montage), J1.2 simulation SPICE (LTspice) du circuit réel | À venir |
+| 2 | LIF-01 sur breadboard, un étage à la fois : J2.1 intégrateur à fuite (ampli-op, R∥C), J2.2 comparateur à hystérésis, J2.3 remise à zéro et période réfractaire (interrupteur analogique ou MOSFET, 555), J2.4 acquisition de V_m (USB-6210) et des spikes (AD2) | À venir |
+| 3 | Banc hybride : stimulus par le générateur Siglent ou l'AD2, courbe f-I et comparaison au modèle | À venir |
+| 4 | Entrées numériques : sorties Arduino, ESP32 ou FPGA (Cmod A7) vers le nœud sommateur, résistance = poids synaptique, poids programmables par potentiomètres numériques ; sortie spike vers le FPGA pour horodatage | À venir |
+| 5 | Petit réseau discret (2 ou 3 neurones) : excitation, inhibition, inhibition latérale, oscillateur à deux neurones | À venir |
+| 6 | FPGA (VHDL, Vivado) : reprise des travaux existants, comparaison au neurone analogique ; plus tard adaptation de fréquence et STDP | À venir |
+| 7 | Matériel pédagogique : un labo par jalon des phases 1 à 6 | À venir |
+
+Plan détaillé et justification : [ADR du 2026-12-07](docs/decisions/2026-12-07_plan_neurone_discret.md).
 
 ## Organisation du dépôt
 
