@@ -1,6 +1,6 @@
 # Équipement de laboratoire — Projet lif-snn
 
-Document vivant. Dernière mise à jour : 2026-12-07 (ajout des potentiomètres numériques).
+Document vivant. Dernière mise à jour : 2026-12-07 (ajout des potentiomètres numériques, détail USB-6001 et myDAQ).
 Rôle : inventaire des instruments, de leur connectivité et de leur usage prévu dans le projet (neurone LIF discret sur breadboard, réseaux SNN, implémentation FPGA en VHDL).
 Les adresses utilisées par les scripts sont dans `software/acquisition/instruments.yaml`.
 Source : inventaire du projet Conscience globale (2026-12-06), recentré sur lif-snn.
@@ -37,8 +37,12 @@ Notes :
 | Digilent Analog Discovery 2 NI Edition (SN 210321A298CE) | Oscilloscope 2 canaux 14 bits / 100 MS/s, AWG 2 canaux, analyseur de réseau (Bode), analyseur de spectre, analyseur logique 16 canaux, alim ±5 V | WaveForms + SDK Python (`dwf`) | Banc portable pour les labos (stimulus + mesure de V(t) sur un seul appareil) ; captures 14 bits pour ajuster le modèle LIF ; analyseur logique pour les trains d'impulsions (sorties de plusieurs neurones, sorties FPGA) |
 | NI USB-6210 (`Dev1`, SN 013271B1) | 16 entrées analogiques, 16 bits, 250 kS/s (agrégé) ; étalonnage externe 2008-01-15 (échu) ; caractérisée (conforme) | NI-DAQmx, Python `nidaqmx` | Acquisitions multicanal de plusieurs neurones discrets (petit réseau) ; enregistrements longs pour statistiques des intervalles entre décharges (ISI) |
 | Phidget InterfaceKit 1018 (SN 317239, firmware 904) + sonde de température 1124 | 8 entrées analogiques ratiométriques | Phidget22 | Température ambiante (covariable : dérive des fuites et du seuil) |
-| NI USB-6001 | DAQ d'entrée de gamme | NI-DAQmx | Appoint (journalisation lente) |
-| NI myDAQ | DAQ éducatif | NI-DAQmx | Labos étudiants (mesure du neurone LIF avec un instrument accessible) |
+| NI USB-6001 | 8 entrées analogiques (4 en différentiel), 14 bits, 20 kS/s (agrégé) ; **2 sorties analogiques** 14 bits, ±10 V, 5 kS/s par voie, ≈ 5 mA ; 13 E/S numériques ; 1 compteur 32 bits | NI-DAQmx, Python `nidaqmx` | Appoint : stimulus lent I(t) (rampes, échelons) ; journalisation lente ; E/S numériques pour commander un reset ou compter les spikes |
+| NI myDAQ | 2 entrées analogiques différentielles, 16 bits, 200 kS/s par voie, ±10 V ou ±2 V ; **2 sorties analogiques** 16 bits, ±10 V, jusqu'à 200 kS/s (courant de sortie faible, ≈ 2 mA) ; 8 E/S numériques ; multimètre intégré ; alimentations +5 V et ±15 V (≈ 500 mW au total) | NI-DAQmx, Python `nidaqmx` | **La plus adaptée pour injecter I(t)** sous script (AO vers convertisseur V-I) tout en mesurant V_m et la sortie spike ; peut alimenter un petit montage (±15 V pour les ampli-op) ; labos étudiants |
+
+Notes :
+- La USB-6210 n'a **aucune sortie analogique** : pour un stimulus I(t) piloté par script avec acquisition synchrone, utiliser la myDAQ (16 bits, 200 kS/s), la USB-6001 (5 kS/s, suffisant pour des rampes lentes) ou l'AD2. Les sorties AO débitent peu de courant : passer par un convertisseur tension-courant ou une résistance série vers le nœud sommateur.
+- Spécifications de la USB-6001 et de la myDAQ : valeurs de référence du fabricant, à confirmer avec les fiches techniques (`docs/references/datasheets/`).
 
 ## 3. Poste d'acquisition et infrastructure
 

@@ -46,6 +46,20 @@ daq:
     usb_id: "0403:6014"         # FT232H
     logiciel: WaveForms + WaveForms SDK (dwf)
 
+  usb6001:
+    modele: NI USB-6001
+    device: a_confirmer         # nom NI MAX à relever au premier branchement
+    poste: a_confirmer
+    # 8 AI (4 diff.) 14 bits 20 kS/s agrégé ; 2 AO 14 bits ±10 V 5 kS/s/voie ; 13 DIO ; 1 compteur 32 bits
+    logiciel: NI-DAQmx (nidaqmx)
+  mydaq:
+    modele: NI myDAQ
+    device: a_confirmer         # nom NI MAX à relever au premier branchement
+    poste: a_confirmer
+    # 2 AI diff. 16 bits 200 kS/s ±10 V / ±2 V ; 2 AO 16 bits ±10 V 200 kS/s ; 8 DIO ; DMM ; +5 V, ±15 V
+    # Choix privilégié pour injecter I(t) (la USB-6210 n'a aucune sortie analogique)
+    logiciel: NI-DAQmx (nidaqmx)
+
 phidget:
   modele: Phidget InterfaceKit 8/8/8 (1018)
   numero_serie: 317239        # firmware 904 (Phidget Control Panel, 2026-11-29)
