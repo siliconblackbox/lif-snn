@@ -1,0 +1,56 @@
+# Instruments de banc — projet lif-snn
+# Repris du projet Conscience globale (2026-12-07).
+# Adresses IP fixes (réservations DHCP) à consigner ici ET dans docs/equipement_labo.md.
+#
+# protocole :
+#   INSTR  -> VXI-11, ressource VISA  TCPIP::<ip>::INSTR   (défaut)
+#   SOCKET -> socket brut SCPI,       TCPIP::<ip>::<port>::SOCKET
+# Si INSTR échoue, idn_check.py essaie automatiquement SOCKET sur le port indiqué.
+
+instruments:
+  oscilloscope:
+    modele: SDS1104X-E
+    ip: 192.168.1.50
+    protocole: INSTR
+    port: 5025
+  generateur:
+    modele: SDG1032X
+    ip: 192.168.1.52
+    protocole: INSTR
+    port: 5025
+  alimentation:
+    modele: SPD3303X-E
+    ip: 192.168.1.53
+    protocole: INSTR
+    port: 5025
+  multimetre:
+    modele: SDM3045X
+    ip: 192.168.1.51
+    protocole: INSTR
+    port: 5025
+
+daq:
+  usb6210:
+    modele: NI USB-6210
+    device: Dev1                # nom NI MAX (confirmé 2026-11-23)
+    numero_serie: 013271B1
+    poste: daq-win11            # VM 220 sur pve-bureau, 192.168.1.16
+    # Transmission USB par PORT (host=3-9.2) : la carte s'énumère d'abord en
+    # chargeur de micrologiciel (3923:7269), puis en NI USB-621x (3923:726f).
+    # Une transmission par identifiant perd la carte après le chargement.
+    etalonnage_externe: 2008-01-15   # échu ; voir docs/equipement_labo.md
+  ad2:
+    modele: Analog Discovery 2 NI Edition
+    numero_serie: 210321A298CE
+    poste: daq-win11            # VM 220, transmission USB par port host=3-9.3
+    usb_id: "0403:6014"         # FT232H
+    logiciel: WaveForms + WaveForms SDK (dwf)
+
+phidget:
+  modele: Phidget InterfaceKit 8/8/8 (1018)
+  numero_serie: 317239        # firmware 904 (Phidget Control Panel, 2026-11-29)
+  poste: daq-win11            # VM 220, transmission USB par port host=3-9.4
+  capteurs:
+    ambiance_1124:            # sonde de température Phidget 1124 (ratiométrique)
+      canal: 0
+      type: SENSOR_TYPE_1124

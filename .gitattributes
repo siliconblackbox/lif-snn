@@ -1,0 +1,32 @@
+# Normalisation des fins de ligne
+* text=auto
+
+# Scripts Windows : CRLF
+*.ps1  text eol=crlf
+*.bat  text eol=crlf
+
+# HDL et contraintes : LF
+*.vhd  text eol=lf
+*.vhdl text eol=lf
+*.xdc  text eol=lf
+*.tcl  text eol=lf
+
+# Binaires
+*.pdf  binary
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.bin  binary
+*.bit  binary
+*.sof  binary
+*.tdms binary
+*.h5   binary
+*.npy  binary
+*.npz  binary
+*.raw  binary
+*.xlsx binary
+*.pptx binary
+*.docx binary
+
+# Données brutes : conserver les octets exacts (les empreintes SHA-256 en dépendent)
+experiments/**/data/raw/** -text

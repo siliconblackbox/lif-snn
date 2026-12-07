@@ -1,0 +1,83 @@
+# --- Dossier privé (jamais versionné) ---
+_prive/
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# --- KiCad ---
+*-backups/
+*.kicad_prl
+fp-info-cache
+*.lck
+_autosave-*
+*.bak
+
+# --- Simulation SPICE (LTspice / ngspice) : résultats régénérables ---
+*.raw
+*.op.raw
+*.log
+simulation/**/sortie/
+
+# --- FPGA Vivado : on versionne les sources et les scripts Tcl, pas le projet généré ---
+.Xil/
+*.jou
+*.str
+*.cache/
+*.hw/
+*.runs/
+*.sim/
+*.gen/
+*.ip_user_files/
+*.xpr
+*.wdb
+*.pb
+xsim.dir/
+webtalk*
+vivado*.backup.*
+usage_statistics_webtalk.*
+
+# --- FPGA Quartus ---
+db/
+incremental_db/
+output_files/
+simulation/modelsim/
+*.qws
+greybox_tmp/
+
+# --- GHDL ---
+*.cf
+*.o
+*.ghw
+*.vcd
+
+# --- Bitstreams : produits de compilation (publier dans les versions GitHub au besoin) ---
+*.bit
+*.sof
+*.pof
+*.rbf
+
+# --- Systèmes d'exploitation ---
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# --- Éditeurs ---
+.vscode/
+.idea/
+
+# --- Données ---
+# Échantillons bruts binaires : JAMAIS dans Git (voir docs/procedures/gestion_donnees.md, à écrire).
+# Travail courant : Google Drive (lif-snn/donnees_brutes/) ; publication : Zenodo (DOI).
+# Les fiches .meta.yaml, les SHA256SUMS, les CSV, les journaux et les résultats SONT versionnés.
+experiments/**/data/raw/*.bin
+experiments/**/data/raw/*.tdms
+experiments/**/data/raw/*.npy
+experiments/**/data/raw/*.h5
+
+# Essais à blanc des scripts d'acquisition (non versionnés)
+experiments/*/essais/
